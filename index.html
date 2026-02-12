@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Luna Casino VIP - Oficial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rajdhani:wght@500;700&display=swap');
+        body { background: #02010a; font-family: 'Rajdhani', sans-serif; color: #e2e8f0; margin: 0; padding-bottom: 90px; }
+        .cyber-font { font-family: 'Orbitron', sans-serif; }
+        .glass-card { background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(59, 130, 246, 0.2); border-radius: 24px; padding: 20px; }
+        .btn-main { background: linear-gradient(90deg, #2563eb, #7c3aed); color: white; font-weight: bold; border-radius: 16px; }
+        @keyframes rocket-pulse { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        .rocket-anim { animation: rocket-pulse 0.4s infinite; }
+        .view-panel { display: block; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <nav class="p-4 flex justify-between items-center sticky top-0 z-50 bg-black/60 backdrop-blur-lg border-b border-white/5">
+        <h1 class="cyber-font text-blue-500 text-sm">LUNA<span class="text-white">VIP</span></h1>
+        <div class="bg-slate-900 border border-blue-500/30 px-4 py-1.5 rounded-full flex flex-col items-end">
+            <span class="text-[9px] text-blue-400 font-bold uppercase leading-none">Mi Saldo</span>
+            <span id="global-balance" class="text-white font-bold text-sm">500</span>
+        </div>
+    </nav>
+
+    <main class="p-4 max-w-md mx-auto space-y-6">
+        <div class="flex gap-2 overflow-x-auto py-2">
+            <button onclick="tab('crash')" class="bg-blue-600/20 border border-blue-500/50 px-5 py-2 rounded-xl text-[10px] font-bold uppercase text-blue-400">Crash</button>
+            <button onclick="tab('shop')" class="bg-green-600/20 border border-green-500/50 px-5 py-2 rounded-xl text-[10px] font-bold uppercase text-green-400">Tienda</button>
+        </div>
+
+        <section id="sec-crash" class="view-panel">
+            <div class="glass-card flex flex-col items-center justify-between min-h-[320px]">
+                <div id="crash-val" class="cyber-font text-6xl font-bold mb-4">1.00x</div>
+                <div id="rocket-icon" class="text-5xl text-blue-500"><i class="fas fa-rocket"></i></div>
+                <button id="btn-crash" onclick="playCrash()" class="w-full btn-main py-4 uppercase text-sm">Apostar (20 pts)</button>
+            </div>
+        </section>
+
+        <section id="sec-shop" class="view-panel hidden">
+            <div class="bg-green-600/10 border border-green-500/30 p-6 rounded-[2rem] text-center">
+                <h2 class="cyber-font text-green-500 text-lg mb-4">RECARGA</h2>
+                <!-- Tu número configurado: 5217204506684 -->
+                <a href="https://wa.me/5217204506684?text=Hola!%20Quiero%20comprar%20puntos" class="block bg-green-600 py-4 rounded-2xl font-bold text-sm text-white mb-3 text-center no-underline">COMPRAR 1,000 PTS ($1 USD)</a>
+                <p class="text-[10px] text-slate-500 mt-4 uppercase">Los pagos se procesan por WhatsApp</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let saldo = 500;
+        let cActive = false, cMult = 1.0, cInt;
+
+        function updateUI() { document.getElementById('global-balance').innerText = saldo; }
+        
+        function tab(id) { 
+            document.querySelectorAll('.view-panel').forEach(v => v.classList.add('hidden')); 
+            document.getElementById('sec-' + id).classList.remove('hidden'); 
+        }
+
+        function playCrash() {
+            if(cActive) { 
+                clearInterval(cInt); 
+                let win = Math.floor(20 * cMult); 
+                saldo += win; updateUI(); 
+                alert("¡Ganaste " + win + " puntos!"); 
+                resetC(); return; 
+            }
+            if(saldo < 20) return alert("Sin saldo, recarga en la tienda");
+            saldo -= 20; updateUI();
+            cActive = true; cMult = 1.0;
+            const btn = document.getElementById('btn-crash'), txt = document.getElementById('crash-val'), rkt = document.getElementById('rocket-icon');
+            btn.innerText = "RETIRAR"; rkt.classList.add('rocket-anim');
+            let boom = (Math.random() * 4 + 1.1).toFixed(2);
+            cInt = setInterval(() => { 
+                cMult += 0.05; txt.innerText = cMult.toFixed(2) + "x"; 
+                if(cMult >= boom) { 
+                    clearInterval(cInt); txt.innerText = "BOOM!"; 
+                    alert("¡Explotó!"); resetC(); 
+                } 
+            }, 100);
+        }
+
+        function resetC() { 
+            cActive = false; 
+            document.getElementById('btn-crash').innerText = "Apostar (20 pts)"; 
+            document.getElementById('rocket-icon').classList.remove('rocket-anim'); 
+            setTimeout(() => { document.getElementById('crash-val').innerText = "1.00x"; }, 2000);
+        }
+    </script>
+</body>
+</html>
+
+          
